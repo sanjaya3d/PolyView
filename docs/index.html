@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polyview, a 3D model viewer for Windows</title>
+<meta name="description" content="Open GLB, glTF, OBJ, STL and FBX models on Windows. Built with Rust.">
+<meta property="og:title" content="Polyview, a 3D model viewer for Windows">
+<meta property="og:description" content="Open GLB, glTF, OBJ, STL and FBX models on Windows. Built with Rust.">
+<meta property="og:image" content="https://sanjaya3d.github.io/polyview/assets/social.png">
+<meta property="og:url" content="https://sanjaya3d.github.io/polyview/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.png">
+<style>
+@font-face{font-family:Jakarta;src:url(assets/jakarta-regular.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:Jakarta;src:url(assets/jakarta-semibold.ttf);font-weight:600 800;font-display:swap}
+@font-face{font-family:Spline;src:url(assets/spline-mono.ttf);font-display:swap}
+:root{--bg:#0e0e10;--card:#1b1b1d;--line:#3a302a;--text:#f4f1ee;--muted:#c3bab3;--orange:#e87a24;--orange-hi:#f59a4a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 Jakarta,system-ui,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding-left:20px;padding-right:20px}
+a{color:var(--orange-hi)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--orange-hi);outline-offset:3px}
+h1,h2,h3{line-height:1.15;margin:0 0 16px}
+h1{font-size:clamp(40px,7vw,68px);letter-spacing:-.02em}
+h2{font-size:clamp(28px,4vw,38px)}
+h3{font-size:20px}
+p{margin:0 0 16px}
+img{max-width:100%;height:auto;display:block}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:18px;padding-bottom:18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--text);text-decoration:none;min-height:44px}
+nav{display:flex;flex-wrap:wrap;gap:4px 20px}
+nav a{color:var(--muted);text-decoration:none;min-height:44px;display:flex;align-items:center}
+nav a:hover{color:var(--text)}
+.hero{text-align:center;padding-top:56px}
+.hero p{max-width:640px;margin:0 auto 28px;color:var(--muted);font-size:19px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font-weight:600;text-decoration:none;transition:background .2s,border-color .2s;cursor:pointer}
+.btn:hover{border-color:var(--orange)}
+.primary{background:var(--orange);border-color:var(--orange);color:#1a0d02}
+.primary:hover{background:var(--orange-hi)}
+.formats{font:15px/1.6 Spline,monospace;color:var(--orange-hi);margin-top:20px}
+.shot{border:1px solid var(--line);border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.hero .shot{margin-top:48px}
+section{padding-top:96px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.card p{color:var(--muted);margin:0}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tabs button{font:600 15px Jakarta,system-ui,sans-serif;min-height:44px}
+.tabs button[aria-pressed=true]{background:var(--orange);border-color:var(--orange);color:#1a0d02}
+.table{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:320px}
+th,td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line)}
+td:last-child{font:15px Spline,monospace}
+ol{padding-left:22px;color:var(--muted)}
+footer{margin-top:96px;border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <a class="brand" href="./"><img src="assets/icon.png" alt="" width="36" height="36">Polyview</a>
+  <nav aria-label="Main">
+    <a href="#features">Features</a>
+    <a href="#install">Install</a>
+    <a href="#controls">Controls</a>
+    <a href="https://github.com/sanjaya3d/polyview">GitHub</a>
+  </nav>
+</header>
+<main>
+  <div class="hero wrap">
+    <h1>See your 3D models quickly</h1>
+    <p>Polyview is a 3D model viewer for Windows, built with Rust. Open a file, turn it around, check the mesh and export it.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/sanjaya3d/polyview/releases/latest">Download for Windows</a>
+      <a class="btn" href="https://github.com/sanjaya3d/polyview">View source</a>
+    </div>
+    <div class="formats">GLB · glTF · OBJ · STL · FBX</div>
+    <img class="shot" src="assets/app.png" width="1280" height="800" alt="Polyview showing an orange torus knot with lighting, overlay and export panels">
+  </div>
+
+  <section class="wrap" id="features">
+    <h2>What it does</h2>
+    <div class="grid">
+      <div class="card"><h3>Check the mesh</h3><p>Switch between solid, wireframe, solid with wire, and clay.</p></div>
+      <div class="card"><h3>Play animation</h3><p>Object and bone animation in GLB, glTF and FBX. Shape keys in GLB and glTF.</p></div>
+      <div class="card"><h3>Export</h3><p>Save as GLB, OBJ or STL. Colours are kept in GLB only, and textures are not exported.</p></div>
+      <div class="card"><h3>Screenshots</h3><p>Save a transparent PNG at twice the viewport size.</p></div>
+      <div class="card"><h3>Explorer thumbnails</h3><p>See model previews in File Explorer, without opening each file.</p></div>
+      <div class="card"><h3>Three lighting setups</h3><p>Studio softbox, overcast courtyard and warm rim, with an exposure slider.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>Look closer</h2>
+    <div class="tabs" role="group" aria-label="Screenshot view">
+      <button class="btn" type="button" data-src="assets/app.png" aria-pressed="false">Solid</button>
+      <button class="btn" type="button" data-src="assets/wire.png" aria-pressed="true">Solid + wire</button>
+    </div>
+    <img class="shot" id="view" src="assets/wire.png" width="1280" height="800" loading="lazy" alt="Polyview in Solid + wire view">
+  </section>
+
+  <section class="wrap" id="install">
+    <h2>Install</h2>
+    <ol>
+      <li>Download <strong>Polyview-Setup.exe</strong> from the latest release.</li>
+      <li>Run it. If Windows SmartScreen warns you, choose "More info", then "Run anyway". The installer is not code signed.</li>
+      <li>Choose the install folder, then tick the options you want: "Open with" menu, thumbnails and desktop shortcut.</li>
+    </ol>
+  </section>
+
+  <section class="wrap" id="controls">
+    <h2>Controls</h2>
+    <div class="table">
+      <table>
+        <thead><tr><th scope="col">Action</th><th scope="col">Input</th></tr></thead>
+        <tbody>
+          <tr><td>Open a model</td><td>Ctrl + O, or drag and drop</td></tr>
+          <tr><td>Rotate</td><td>Left or middle drag</td></tr>
+          <tr><td>Pan</td><td>Right drag, or Shift + middle drag</td></tr>
+          <tr><td>Zoom</td><td>Mouse wheel</td></tr>
+          <tr><td>Fit to screen</td><td>F, or double click</td></tr>
+          <tr><td>Play or pause</td><td>Space</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Polyview by SANJAYA3D</span>
+    <span><a href="https://github.com/sanjaya3d">GitHub</a> · <a href="https://youtube.com/@SANJAYA3D">YouTube</a> · <a href="https://facebook.com/sanjaya3d">Facebook</a></span>
+  </div>
+</footer>
+<script>
+const view = document.getElementById('view');
+const buttons = document.querySelectorAll('.tabs button');
+buttons.forEach(b => b.addEventListener('click', () => {
+  view.src = b.dataset.src;
+  view.alt = 'Polyview in ' + b.textContent + ' view';
+  buttons.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+}));
+</script>
+</body>
+</html>

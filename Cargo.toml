@@ -1,0 +1,26 @@
+[package]
+name = "model-viewer"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+bytemuck = { version = "1.25.2", features = ["derive"] }
+eframe = { version = "0.38", default-features = false, features = ["wgpu", "default_fonts", "wayland", "x11", "clipboard", "links"] }
+glam = "0.34"
+gltf = { version = "1.4.1", features = ["utils", "names", "import", "KHR_materials_unlit"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "tga", "bmp", "webp"] }
+rfd = "0.18"
+stl_io = "0.11.1"
+tobj = "4.0.5"
+ufbx = "0.11.8"
+
+[build-dependencies]
+winresource = "0.1"
+
+[workspace]
+members = ["thumbs"]
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
