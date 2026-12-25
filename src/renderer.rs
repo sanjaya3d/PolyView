@@ -28,6 +28,7 @@ struct Globals {
     light_color: [f32; 4],
     ambient: [f32; 4],
     params: [f32; 4],
+    wire: [f32; 4],
 }
 
 /// Everything about the view that can change from frame to frame.
@@ -38,6 +39,8 @@ pub struct Frame {
     pub light_color: [f32; 3],
     pub ambient: [f32; 3],
     pub mode: f32,
+    /// Wireframe colour, as sRGB bytes.
+    pub wire: [u8; 3],
     pub exposure: f32,
     pub grid: bool,
     pub axes: bool,
@@ -437,6 +440,7 @@ impl Renderer {
                 light_color: color(frame.light_color),
                 ambient: color(frame.ambient),
                 params: [frame.mode, frame.exposure, 0.0, 0.0],
+                wire: color(frame.wire.map(|c| f32::from(c) / 255.0)),
             }),
         );
 

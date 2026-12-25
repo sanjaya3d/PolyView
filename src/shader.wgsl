@@ -6,6 +6,7 @@ struct Globals {
     ambient: vec4<f32>,
     // x: shading mode (0 solid, 1 wireframe, 2 solid + wire, 3 clay), y: exposure
     params: vec4<f32>,
+    wire: vec4<f32>,
 };
 
 @group(0) @binding(0) var<uniform> globals: Globals;
@@ -57,7 +58,7 @@ fn fs_main(in: VertexOut) -> @location(0) vec4<f32> {
     let width = fwidth(in.bary);
     let edges = smoothstep(vec3<f32>(0.0), width * 1.3, in.bary);
     let wire = 1.0 - min(min(edges.x, edges.y), edges.z);
-    let wire_color = vec3<f32>(1.0, 0.714, 0.537);
+    let wire_color = globals.wire.rgb;
 
     if (mode == 1.0) {
         if (wire < 0.3) {

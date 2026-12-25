@@ -2,147 +2,336 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Polyview, a 3D model viewer for Windows</title>
-<meta name="description" content="Open GLB, glTF, OBJ, STL and FBX models on Windows. Built with Rust.">
-<meta property="og:title" content="Polyview, a 3D model viewer for Windows">
-<meta property="og:description" content="Open GLB, glTF, OBJ, STL and FBX models on Windows. Built with Rust.">
-<meta property="og:image" content="https://sanjaya3d.github.io/polyview/assets/social.png">
-<meta property="og:url" content="https://sanjaya3d.github.io/polyview/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Polyview, a 3D Model Viewer for Windows</title>
+<meta name="description" content="Open GLB, glTF, OBJ, STL and FBX models on Windows. New in 1.1.0: choose your wireframe colour.">
+<meta name="theme-color" content="#0e0e10">
+<meta property="og:title" content="Polyview, a 3D Model Viewer for Windows">
+<meta property="og:description" content="Open GLB, glTF, OBJ, STL and FBX models on Windows. New in 1.1.0: choose your wireframe colour.">
+<meta property="og:image" content="https://sanjaya3d.github.io/PolyView/assets/social.png">
+<meta property="og:url" content="https://sanjaya3d.github.io/PolyView/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.png">
+<link rel="preload" href="assets/jakarta-semibold.ttf" as="font" type="font/ttf" crossorigin>
 <style>
 @font-face{font-family:Jakarta;src:url(assets/jakarta-regular.ttf);font-weight:400;font-display:swap}
 @font-face{font-family:Jakarta;src:url(assets/jakarta-semibold.ttf);font-weight:600 800;font-display:swap}
 @font-face{font-family:Spline;src:url(assets/spline-mono.ttf);font-display:swap}
-:root{--bg:#0e0e10;--card:#1b1b1d;--line:#3a302a;--text:#f4f1ee;--muted:#c3bab3;--orange:#e87a24;--orange-hi:#f59a4a}
+:root{color-scheme:dark;--bg:#0e0e10;--card:#18181b;--line:#34302d;--text:#f4f1ee;--muted:#c3bab3;--orange:#e87a24;--hi:#f59a4a}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 Jakarta,system-ui,sans-serif}
-.wrap{max-width:1120px;margin:0 auto;padding-left:20px;padding-right:20px}
-a{color:var(--orange-hi)}
-a:focus-visible,button:focus-visible{outline:3px solid var(--orange-hi);outline-offset:3px}
-h1,h2,h3{line-height:1.15;margin:0 0 16px}
-h1{font-size:clamp(40px,7vw,68px);letter-spacing:-.02em}
-h2{font-size:clamp(28px,4vw,38px)}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:rgba(232,122,36,.25)}
+@media (pointer:fine){html{overscroll-behavior:none}}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 Jakarta,system-ui,sans-serif;overflow-wrap:break-word}
+a{color:var(--hi)}
+a,button,label,input{touch-action:manipulation}
+:focus-visible{outline:3px solid var(--hi);outline-offset:3px}
+.wrap{max-width:1160px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+.skip{position:absolute;left:12px;top:-80px;background:var(--orange);color:#1a0d02;padding:10px 16px;border-radius:8px;z-index:10}
+.skip:focus{top:12px}
+h1,h2,h3{line-height:1.12;margin:0 0 16px;text-wrap:balance}
+h1{font-size:clamp(42px,6vw,72px);letter-spacing:-.025em}
+h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.015em}
 h3{font-size:20px}
-p{margin:0 0 16px}
+p{margin:0 0 16px;text-wrap:pretty}
 img{max-width:100%;height:auto;display:block}
-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:18px;padding-bottom:18px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--text);text-decoration:none;min-height:44px}
-nav{display:flex;flex-wrap:wrap;gap:4px 20px}
-nav a{color:var(--muted);text-decoration:none;min-height:44px;display:flex;align-items:center}
-nav a:hover{color:var(--text)}
-.hero{text-align:center;padding-top:56px}
-.hero p{max-width:640px;margin:0 auto 28px;color:var(--muted);font-size:19px}
-.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font-weight:600;text-decoration:none;transition:background .2s,border-color .2s;cursor:pointer}
-.btn:hover{border-color:var(--orange)}
+[id]{scroll-margin-top:24px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding-top:16px;padding-bottom:16px}
+.brand{display:flex;gap:10px;align-items:center;min-height:44px;color:var(--text);font-weight:600;text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:0 22px}
+nav a{display:flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:none}
+nav a:hover,.brand:hover{color:var(--hi)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center;padding-top:40px}
+.badge{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--orange);border-radius:99px;font:14px Spline,monospace;color:var(--hi);text-decoration:none;margin-bottom:20px}
+.badge:hover{background:#2a1a0d}
+.lead{font-size:20px;color:var(--muted);max-width:32em;margin-bottom:28px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font:600 16px Jakarta,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background-color .2s,border-color .2s}
+.btn:hover{border-color:var(--hi)}
 .primary{background:var(--orange);border-color:var(--orange);color:#1a0d02}
-.primary:hover{background:var(--orange-hi)}
-.formats{font:15px/1.6 Spline,monospace;color:var(--orange-hi);margin-top:20px}
-.shot{border:1px solid var(--line);border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
-.hero .shot{margin-top:48px}
-section{padding-top:96px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
-.card p{color:var(--muted);margin:0}
-.tabs{display:flex;gap:8px;margin-bottom:16px}
-.tabs button{font:600 15px Jakarta,system-ui,sans-serif;min-height:44px}
-.tabs button[aria-pressed=true]{background:var(--orange);border-color:var(--orange);color:#1a0d02}
-.table{overflow-x:auto}
-table{border-collapse:collapse;width:100%;min-width:320px}
-th,td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line)}
-td:last-child{font:15px Spline,monospace}
-ol{padding-left:22px;color:var(--muted)}
-footer{margin-top:96px;border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:15px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+.primary:hover{background:var(--hi)}
+.demo{margin:0;border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden}
+.stage{position:relative;aspect-ratio:1;background:#141417}
+.stage.light{background:#d9d4cf}
+canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+canvas:active{cursor:grabbing}
+canvas:focus-visible{outline-offset:-4px}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center}
+legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.sw{position:relative;display:grid;place-items:center;width:44px;height:44px;cursor:pointer}
+.sw input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.sw span{width:24px;height:24px;border-radius:50%;background:var(--c);border:2px solid #6b625b}
+.sw:hover span{border-color:var(--text)}
+.sw input:checked+span{box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--orange)}
+.sw input:focus-visible+span{outline:3px solid var(--hi);outline-offset:6px}
+.custom{width:44px;height:44px;padding:6px;border:0;background:var(--card);cursor:pointer}
+figcaption{padding:0 16px 14px;font-size:14px;color:var(--muted)}
+.formats{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;list-style:none;margin:64px 0 0;padding:22px 0;border-block:1px solid var(--line);font:20px Spline,monospace;color:var(--muted)}
+section{padding-top:104px}
+.new{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;padding:0;margin:32px 0 0;list-style:none}
+.new li{border-top:3px solid var(--orange);padding-top:18px}
+.new p,.bento p,.steps p{color:var(--muted);margin:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 16px}
+.tabs [aria-pressed=true]{background:var(--orange);border-color:var(--orange);color:#1a0d02}
+.shot{border:1px solid var(--line);border-radius:14px}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:32px}
+.bento div{grid-column:span 2;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}
+.bento .wide{grid-column:span 3}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;list-style:none;padding:0;margin:32px 0 0;counter-reset:s}
+.steps li{counter-increment:s;background:var(--card);border-radius:16px;padding:24px}
+.steps li::before{content:counter(s);display:block;font:28px Spline,monospace;color:var(--hi);margin-bottom:10px}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 40px;margin:28px 0 0}
+.keys div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:14px 0;border-bottom:1px solid var(--line)}
+.keys dt{color:var(--muted)}
+.keys dd{margin:0}
+kbd{font:14px Spline,monospace;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:2px 8px;background:var(--card)}
+.cta{margin-top:104px;padding:56px 24px;border:1px solid var(--line);border-radius:20px;background:var(--card);text-align:center}
+.cta .actions{justify-content:center}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:56px;padding-bottom:max(36px,env(safe-area-inset-bottom));color:var(--muted);font-size:15px}
+footer a{display:inline-block;padding:8px 0;margin-left:16px}
+footer a:hover{color:var(--text)}
+@media (max-width:860px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .bento div,.bento .wide{grid-column:span 6}
+  section{padding-top:72px}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to Content</a>
 <header class="wrap">
-  <a class="brand" href="./"><img src="assets/icon.png" alt="" width="36" height="36">Polyview</a>
+  <a class="brand" href="./" translate="no"><img src="assets/icon.png" alt="" width="36" height="36">Polyview</a>
   <nav aria-label="Main">
-    <a href="#features">Features</a>
+    <a href="#new">What’s New</a>
+    <a href="#app">Screenshots</a>
     <a href="#install">Install</a>
-    <a href="#controls">Controls</a>
-    <a href="https://github.com/sanjaya3d/polyview">GitHub</a>
+    <a href="https://github.com/sanjaya3d/PolyView">GitHub</a>
   </nav>
 </header>
-<main>
-  <div class="hero wrap">
-    <h1>See your 3D models quickly</h1>
-    <p>Polyview is a 3D model viewer for Windows, built with Rust. Open a file, turn it around, check the mesh and export it.</p>
-    <div class="actions">
-      <a class="btn primary" href="https://github.com/sanjaya3d/polyview/releases/latest">Download for Windows</a>
-      <a class="btn" href="https://github.com/sanjaya3d/polyview">View source</a>
+
+<main id="main" class="wrap">
+  <div class="hero">
+    <div>
+      <a class="badge" href="#new">New in 1.1.0: Wireframe Colours</a>
+      <h1>See Every Edge of Your Model</h1>
+      <p class="lead"><span translate="no">Polyview</span> is a 3D model viewer for Windows, built with Rust. Open a file, turn it around and check the mesh in the colour you like.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/sanjaya3d/PolyView/releases/latest">Download for Windows</a>
+        <a class="btn" href="https://github.com/sanjaya3d/PolyView">View Source</a>
+      </div>
     </div>
-    <div class="formats">GLB · glTF · OBJ · STL · FBX</div>
-    <img class="shot" src="assets/app.png" width="1280" height="800" alt="Polyview showing an orange torus knot with lighting, overlay and export panels">
+
+    <figure class="demo">
+      <div class="stage" id="stage">
+        <canvas id="knot" tabindex="0" role="img" aria-label="Rotating wireframe knot. Drag, or use the arrow keys, to turn it."></canvas>
+      </div>
+      <div class="toolbar">
+        <fieldset id="colours">
+          <legend>Wireframe colour</legend>
+          <label class="sw" style="--c:#ffb689"><input type="radio" name="wire" value="#ffb689" checked aria-label="Orange"><span></span></label>
+          <label class="sw" style="--c:#ffffff"><input type="radio" name="wire" value="#ffffff" aria-label="White"><span></span></label>
+          <label class="sw" style="--c:#101010"><input type="radio" name="wire" value="#101010" aria-label="Black"><span></span></label>
+          <label class="sw" style="--c:#85cfff"><input type="radio" name="wire" value="#85cfff" aria-label="Blue"><span></span></label>
+          <label class="sw" style="--c:#4ade80"><input type="radio" name="wire" value="#4ade80" aria-label="Green"><span></span></label>
+          <input class="custom" id="custom" name="custom-colour" type="color" value="#ffb689" aria-label="Pick any colour">
+        </fieldset>
+        <button class="btn" id="pause" type="button">Pause</button>
+      </div>
+      <figcaption>A browser preview of the wireframe colour option, not the app itself.</figcaption>
+    </figure>
   </div>
 
-  <section class="wrap" id="features">
-    <h2>What it does</h2>
-    <div class="grid">
-      <div class="card"><h3>Check the mesh</h3><p>Switch between solid, wireframe, solid with wire, and clay.</p></div>
-      <div class="card"><h3>Play animation</h3><p>Object and bone animation in GLB, glTF and FBX. Shape keys in GLB and glTF.</p></div>
-      <div class="card"><h3>Export</h3><p>Save as GLB, OBJ or STL. Colours are kept in GLB only, and textures are not exported.</p></div>
-      <div class="card"><h3>Screenshots</h3><p>Save a transparent PNG at twice the viewport size.</p></div>
-      <div class="card"><h3>Explorer thumbnails</h3><p>See model previews in File Explorer, without opening each file.</p></div>
-      <div class="card"><h3>Three lighting setups</h3><p>Studio softbox, overcast courtyard and warm rim, with an exposure slider.</p></div>
-    </div>
+  <ul class="formats" aria-label="Supported formats" translate="no">
+    <li>GLB</li><li>glTF</li><li>OBJ</li><li>STL</li><li>FBX</li>
+  </ul>
+
+  <section id="new" aria-labelledby="new-h">
+    <h2 id="new-h">What’s New in 1.1.0</h2>
+    <ul class="new">
+      <li><h3>Wireframe Colours</h3><p>Choose from 5 ready colours or pick your own. It works in Wireframe and Solid&nbsp;+&nbsp;Wire views.</p></li>
+      <li><h3>Lower Memory Use</h3><p>Large and textured models need less memory than in 1.0.0.</p></li>
+      <li><h3>Website Button</h3><p>The globe button in the app now opens this page.</p></li>
+    </ul>
   </section>
 
-  <section class="wrap">
-    <h2>Look closer</h2>
+  <section id="app" aria-labelledby="app-h">
+    <h2 id="app-h">Inside the App</h2>
     <div class="tabs" role="group" aria-label="Screenshot view">
-      <button class="btn" type="button" data-src="assets/app.png" aria-pressed="false">Solid</button>
-      <button class="btn" type="button" data-src="assets/wire.png" aria-pressed="true">Solid + wire</button>
+      <button class="btn" type="button" data-view="wire" aria-pressed="true">Wireframe</button>
+      <button class="btn" type="button" data-view="solid" aria-pressed="false">Solid</button>
     </div>
-    <img class="shot" id="view" src="assets/wire.png" width="1280" height="800" loading="lazy" alt="Polyview in Solid + wire view">
+    <img class="shot" id="shot" src="assets/wire.png" width="1280" height="800" loading="lazy" alt="Polyview showing a torus knot as a blue wireframe, with the Wire Color option in the side panel">
   </section>
 
-  <section class="wrap" id="install">
-    <h2>Install</h2>
-    <ol>
-      <li>Download <strong>Polyview-Setup.exe</strong> from the latest release.</li>
-      <li>Run it. If Windows SmartScreen warns you, choose "More info", then "Run anyway". The installer is not code signed.</li>
-      <li>Choose the install folder, then tick the options you want: "Open with" menu, thumbnails and desktop shortcut.</li>
+  <section aria-labelledby="feat-h">
+    <h2 id="feat-h">Built for Quick Checks</h2>
+    <div class="bento">
+      <div class="wide"><h3>4 Viewing Modes</h3><p>Solid, wireframe, solid with wire and clay, so you can judge shape and topology separately.</p></div>
+      <div class="wide"><h3>Animation Playback</h3><p>Object and bone animation in GLB, glTF and FBX. Shape keys in GLB and glTF.</p></div>
+      <div><h3>Lighting</h3><p>3 studio setups with an exposure slider.</p></div>
+      <div><h3>Screenshots</h3><p>Transparent PNG at twice the viewport size.</p></div>
+      <div><h3>Thumbnails</h3><p>Optional model previews in File Explorer.</p></div>
+      <div class="wide"><h3>Export</h3><p>Save as GLB, OBJ or STL. Only GLB keeps colours, and textures are not exported.</p></div>
+      <div class="wide"><h3>Your Folder</h3><p>Choose where to install, and which extras to add.</p></div>
+    </div>
+  </section>
+
+  <section id="install" aria-labelledby="ins-h">
+    <h2 id="ins-h">Install in 3 Steps</h2>
+    <ol class="steps">
+      <li><h3>Download</h3><p>Get <span translate="no">Polyview-Setup.exe</span> from the latest release.</p></li>
+      <li><h3>Run It</h3><p>If SmartScreen warns you, choose “More info”, then “Run anyway”. The installer is not code signed.</p></li>
+      <li><h3>Choose Options</h3><p>Pick the folder, then tick Open with, thumbnails or a desktop shortcut.</p></li>
     </ol>
   </section>
 
-  <section class="wrap" id="controls">
-    <h2>Controls</h2>
-    <div class="table">
-      <table>
-        <thead><tr><th scope="col">Action</th><th scope="col">Input</th></tr></thead>
-        <tbody>
-          <tr><td>Open a model</td><td>Ctrl + O, or drag and drop</td></tr>
-          <tr><td>Rotate</td><td>Left or middle drag</td></tr>
-          <tr><td>Pan</td><td>Right drag, or Shift + middle drag</td></tr>
-          <tr><td>Zoom</td><td>Mouse wheel</td></tr>
-          <tr><td>Fit to screen</td><td>F, or double click</td></tr>
-          <tr><td>Play or pause</td><td>Space</td></tr>
-        </tbody>
-      </table>
-    </div>
+  <section aria-labelledby="keys-h">
+    <h2 id="keys-h">App Controls</h2>
+    <dl class="keys">
+      <div><dt>Open a model</dt><dd><kbd>Ctrl</kbd> + <kbd>O</kbd> or drop a file</dd></div>
+      <div><dt>Rotate</dt><dd>Left or middle drag</dd></div>
+      <div><dt>Pan</dt><dd>Right drag, or <kbd>Shift</kbd> + middle</dd></div>
+      <div><dt>Zoom</dt><dd>Mouse wheel</dd></div>
+      <div><dt>Fit to screen</dt><dd><kbd>F</kbd> or double click</dd></div>
+      <div><dt>Play or pause</dt><dd><kbd>Space</kbd></dd></div>
+    </dl>
   </section>
-</main>
-<footer>
-  <div class="wrap">
-    <span>Polyview by SANJAYA3D</span>
-    <span><a href="https://github.com/sanjaya3d">GitHub</a> · <a href="https://youtube.com/@SANJAYA3D">YouTube</a> · <a href="https://facebook.com/sanjaya3d">Facebook</a></span>
+
+  <div class="cta">
+    <h2>Open Your Next Model in <span translate="no">Polyview</span></h2>
+    <p>For 64-bit Windows.</p>
+    <div class="actions"><a class="btn primary" href="https://github.com/sanjaya3d/PolyView/releases/latest">Download for Windows</a></div>
   </div>
+</main>
+
+<footer class="wrap">
+  <span><span translate="no">Polyview</span> by <span translate="no">SANJAYA3D</span></span>
+  <span><a href="https://github.com/sanjaya3d">GitHub</a><a href="https://youtube.com/@SANJAYA3D">YouTube</a><a href="https://facebook.com/sanjaya3d">Facebook</a></span>
 </footer>
+
 <script>
-const view = document.getElementById('view');
-const buttons = document.querySelectorAll('.tabs button');
-buttons.forEach(b => b.addEventListener('click', () => {
-  view.src = b.dataset.src;
-  view.alt = 'Polyview in ' + b.textContent + ' view';
-  buttons.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-}));
+'use strict';
+const params = new URLSearchParams(location.search);
+function remember(key, value) {
+  params.set(key, value);
+  history.replaceState(null, '', '?' + params + location.hash);
+}
+
+// Screenshot switcher
+const views = {
+  wire: ['assets/wire.png', 'Polyview showing a torus knot as a blue wireframe, with the Wire Color option in the side panel'],
+  solid: ['assets/app.png', 'Polyview showing an orange torus knot in Solid view']
+};
+const shot = document.getElementById('shot');
+const tabs = document.querySelectorAll('[data-view]');
+function showView(name) {
+  [shot.src, shot.alt] = views[name];
+  tabs.forEach(t => t.setAttribute('aria-pressed', String(t.dataset.view === name)));
+}
+tabs.forEach(t => t.addEventListener('click', () => { showView(t.dataset.view); remember('view', t.dataset.view); }));
+if (params.get('view') === 'solid') showView('solid');
+
+// Wireframe preview: a torus knot drawn on a 2D canvas
+const canvas = document.getElementById('knot');
+const ctx = canvas.getContext('2d');
+const stage = document.getElementById('stage');
+const N = 110, M = 10, TAU = Math.PI * 2;
+const curve = t => { const r = 2 + Math.cos(3 * t); return [r * Math.cos(2 * t), Math.sin(3 * t) * 1.1, r * Math.sin(2 * t)]; };
+const unit = v => { const l = Math.hypot(...v) || 1; return v.map(x => x / l); };
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const points = [];
+for (let i = 0; i < N; i++) {
+  const t = i / N * TAU, p = curve(t), q = curve(t + 0.001);
+  const tangent = unit(q.map((v, k) => v - p[k]));
+  const side = unit(cross(tangent, p)), up = cross(side, tangent);
+  for (let j = 0; j < M; j++) {
+    const a = j / M * TAU;
+    points.push(p.map((v, k) => v + 0.5 * (Math.cos(a) * up[k] + Math.sin(a) * side[k])));
+  }
+}
+const edges = [];
+for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) {
+  const at = (x, y) => (x % N) * M + (y % M);
+  edges.push([at(i, j), at(i + 1, j)], [at(i, j), at(i, j + 1)], [at(i, j), at(i + 1, j + 1)]);
+}
+
+let colour = '#ffb689', yaw = 0.6, pitch = 0.75, size = 0, last = 0, frame = 0, seen = true, drag = null;
+let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function draw() {
+  const cy = Math.cos(yaw), sy = Math.sin(yaw), cx = Math.cos(pitch), sx = Math.sin(pitch);
+  const screen = points.map(([x, y, z]) => {
+    const a = x * cy + z * sy, b = z * cy - x * sy;
+    const h = y * cx - b * sx, d = y * sx + b * cx;
+    const k = size * 0.125 * (14 / (14 - d));
+    return [size / 2 + a * k, size / 2 - h * k];
+  });
+  ctx.clearRect(0, 0, size, size);
+  ctx.strokeStyle = colour;
+  ctx.lineWidth = Math.max(1, size / 700);
+  ctx.beginPath();
+  for (const [a, b] of edges) {
+    ctx.moveTo(...screen[a]);
+    ctx.lineTo(...screen[b]);
+  }
+  ctx.stroke();
+}
+function tick(now) {
+  frame = 0;
+  yaw += Math.min(now - (last || now), 50) * 0.00035;
+  last = now;
+  draw();
+  run();
+}
+function run() {
+  if (playing && seen && !drag && !frame) frame = requestAnimationFrame(tick);
+}
+function stop() { cancelAnimationFrame(frame); frame = 0; last = 0; }
+
+new ResizeObserver(([e]) => {
+  size = canvas.width = canvas.height = Math.round(e.contentRect.width * Math.min(devicePixelRatio, 2));
+  draw();
+}).observe(canvas);
+new IntersectionObserver(([e]) => { seen = e.isIntersecting; seen ? run() : stop(); }).observe(canvas);
+
+const custom = document.getElementById('custom');
+const radios = document.querySelectorAll('input[name=wire]');
+function setColour(value, save) {
+  colour = custom.value = value;
+  radios.forEach(r => { r.checked = r.value === value; });
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(value.slice(i, i + 2), 16));
+  stage.classList.toggle('light', 0.299 * r + 0.587 * g + 0.114 * b < 70);
+  if (save) remember('wire', value.slice(1));
+  draw();
+}
+radios.forEach(r => r.addEventListener('change', () => setColour(r.value, true)));
+custom.addEventListener('input', () => setColour(custom.value, false));
+custom.addEventListener('change', () => remember('wire', custom.value.slice(1)));
+if (/^[0-9a-f]{6}$/i.test(params.get('wire') || '')) setColour('#' + params.get('wire').toLowerCase(), false);
+
+const pause = document.getElementById('pause');
+function label() { pause.textContent = playing ? 'Pause' : 'Play'; }
+pause.addEventListener('click', () => { playing = !playing; label(); playing ? run() : stop(); });
+label();
+
+canvas.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY]; stop(); canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener('pointermove', e => {
+  if (!drag) return;
+  yaw += (e.clientX - drag[0]) * 0.01;
+  pitch += (e.clientY - drag[1]) * 0.01;
+  drag = [e.clientX, e.clientY];
+  draw();
+});
+for (const type of ['pointerup', 'pointercancel']) canvas.addEventListener(type, () => { drag = null; run(); });
+canvas.addEventListener('keydown', e => {
+  const turn = { ArrowLeft: [-0.15, 0], ArrowRight: [0.15, 0], ArrowUp: [0, -0.15], ArrowDown: [0, 0.15] }[e.key];
+  if (!turn) return;
+  e.preventDefault();
+  yaw += turn[0];
+  pitch += turn[1];
+  draw();
+});
 </script>
 </body>
 </html>

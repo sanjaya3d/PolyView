@@ -12,7 +12,15 @@ use crate::loader::{self, Model};
 use crate::renderer::{self, Renderer, Vertex};
 use crate::{logs, samples, theme};
 
-const WEBSITE: &str = "https://github.com/sanjaya3d";
+const WEBSITE: &str = "https://sanjaya3d.github.io/PolyView/";
+/// Ready-made wireframe colours. The first is the default.
+const WIRE_COLORS: [[u8; 3]; 5] = [
+    [0xFF, 0xB6, 0x89],
+    [0xFF, 0xFF, 0xFF],
+    [0x10, 0x10, 0x10],
+    [0x85, 0xCF, 0xFF],
+    [0x4A, 0xDE, 0x80],
+];
 
 #[derive(Clone, Copy, PartialEq)]
 enum Shading {
@@ -92,6 +100,7 @@ pub struct ViewerApp {
     shading: Shading,
     light: usize,
     exposure: f32,
+    wire_color: [u8; 3],
     grid: bool,
     axes: bool,
     auto_rotate: bool,
@@ -130,6 +139,7 @@ impl ViewerApp {
             shading: Shading::Solid,
             light: 0,
             exposure: 1.0,
+            wire_color: WIRE_COLORS[0],
             grid: true,
             axes: true,
             auto_rotate: false,
@@ -232,6 +242,33 @@ impl ViewerApp {
             turn(&mut vertices, self.z_up);
         }
         Ok(vertices)
+    }
+
+    /// Swatches, plus a picker for any other colour, for the wireframe lines.
+    fn wire_picker(&mut self, ui: &mut egui::Ui) {
+        ui.horizontal(|ui| {
+            ui.label("Wire Color");
+            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                ui.spacing_mut().item_spacing.x = 6.0;
+                ui.color_edit_button_srgb(&mut self.wire_color)
+                    .on_hover_text("Pick any color");
+                for color in WIRE_COLORS.iter().rev() {
+                    let (rect, response) =
+                        ui.allocate_exact_size(egui::vec2(18.0, 18.0), egui::Sense::click());
+                    let [r, g, b] = *color;
+                    let ring = if self.wire_color == *color {
+                        Stroke::new(2.0, theme::ORANGE)
+                    } else {
+                        Stroke::new(1.0, theme::OUTLINE)
+                    };
+                    let fill = egui::Color32::from_rgb(r, g, b);
+                    ui.painter().circle(rect.center(), 8.0, fill, ring);
+                    if response.clicked() {
+                        self.wire_color = *color;
+                    }
+                }
+            });
+        });
     }
 
     fn advance(&mut self, ctx: &egui::Context) {
@@ -338,6 +375,7 @@ impl ViewerApp {
             ambient: light.ambient,
             mode: self.shading as u8 as f32,
             exposure: self.exposure,
+            wire: self.wire_color,
             grid: self.grid,
             axes: self.axes,
         }
@@ -475,6 +513,7 @@ impl ViewerApp {
             self.place_floor();
             (self.dirty, self.needs_fit) = (true, true);
         }
+        self.wire_picker(ui);
         ui.separator();
 
         theme::heading(ui, "Export");

@@ -1440,7 +1440,7 @@ dependencies = [
 
 [[package]]
 name = "model-viewer"
-version = "0.1.0"
+version = "1.1.0"
 dependencies = [
  "bytemuck",
  "eframe",
@@ -2071,7 +2071,7 @@ dependencies = [
 
 [[package]]
 name = "polyview_thumbs"
-version = "0.1.0"
+version = "1.1.0"
 dependencies = [
  "windows",
  "windows-core",

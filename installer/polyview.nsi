@@ -4,8 +4,8 @@ Unicode true
 !include "LogicLib.nsh"
 
 !define APP "Polyview"
-!define VERSION "1.0.0"
-!define WEBSITE "https://github.com/sanjaya3d"
+!define VERSION "1.1.0"
+!define WEBSITE "https://sanjaya3d.github.io/PolyView/"
 !define PUBLISHER "SANJAYA3D"
 ; Must match CLSID in thumbs/src/lib.rs
 !define CLSID "{7B1F4C2E-9A63-4D0E-8C35-2F6E1A9B4D71}"

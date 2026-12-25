@@ -19,6 +19,8 @@ Disk Cleanup and restart the PC. Files over 200 MB get no thumbnail.
 ## Using it
 The globe button in the toolbar opens the website (change WEBSITE in src/app.rs).
 
+Wire Color, under Overlays, sets the wireframe line colour.
+
 Open a model with the Open button, Ctrl + O, drag and drop, or:
   dist\Polyview.exe "C:\path\to\model.fbx"
 Formats: GLB, glTF, OBJ, STL, FBX.
