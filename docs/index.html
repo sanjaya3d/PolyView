@@ -96,10 +96,51 @@ footer a:hover{color:var(--text)}
   section{padding-top:72px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+
+/* Atmosphere */
+body{position:relative;isolation:isolate}
+body::before{content:"";position:absolute;inset:0 0 auto;height:1100px;z-index:-2;pointer-events:none;background:radial-gradient(620px 460px at 78% 22%,rgba(232,122,36,.24),transparent 70%),radial-gradient(560px 420px at 8% 4%,rgba(133,207,255,.08),transparent 70%)}
+body::after{content:"";position:absolute;inset:0 0 auto;height:900px;z-index:-1;pointer-events:none;background:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px) 0 0/56px 56px;-webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 20%,#000,transparent 75%);mask-image:radial-gradient(ellipse 80% 70% at 50% 20%,#000,transparent 75%)}
+.bar{position:sticky;top:0;z-index:5;background:rgba(14,14,16,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)}
+header{padding-top:10px;padding-bottom:10px}
+[id]{scroll-margin-top:140px}
+.hero{padding-top:72px}
+h1 em{font-style:normal;background:linear-gradient(100deg,#ffd0ac,#f59a4a 45%,#e87a24);-webkit-background-clip:text;background-clip:text;color:transparent}
+.badge{gap:10px;background:rgba(232,122,36,.1);border-color:rgba(232,122,36,.55)}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 12px 2px var(--orange)}
+.primary{background:linear-gradient(180deg,#f8a45a,#e87a24);box-shadow:0 10px 30px -8px rgba(232,122,36,.65)}
+.primary:hover{background:linear-gradient(180deg,#ffb775,#f08a37)}
+.demo{box-shadow:0 40px 90px -30px rgba(0,0,0,.85),0 0 80px -30px rgba(232,122,36,.45);border-color:rgba(255,255,255,.1)}
+.stage{background:radial-gradient(circle at 50% 42%,#2a231f,#121214 68%)}
+.stage.light{background:radial-gradient(circle at 50% 42%,#f1ece7,#c9c2bc 75%)}
+.formats{justify-content:center;border:0;gap:12px}
+.formats li{padding:8px 22px;border:1px solid var(--line);border-radius:99px;background:rgba(255,255,255,.025);color:var(--text);font-size:16px}
+section h2{position:relative;padding-top:22px}
+section h2::before{content:"";position:absolute;left:0;top:0;width:44px;height:4px;border-radius:4px;background:linear-gradient(90deg,#ffd0ac,#e87a24)}
+.new li{border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:24px;background:linear-gradient(160deg,rgba(232,122,36,.13),rgba(255,255,255,.02) 60%)}
+.window{border:1px solid rgba(255,255,255,.12);border-radius:16px;overflow:hidden;background:#17171a;box-shadow:0 50px 100px -40px rgba(0,0,0,.9),0 0 100px -40px rgba(232,122,36,.4)}
+.window .chrome{display:flex;gap:8px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.07)}
+.chrome i{width:11px;height:11px;border-radius:50%;background:#4a4542}
+.chrome i:first-child{background:var(--orange)}
+.window .shot{border:0;border-radius:0;width:100%}
+.bento div,.steps li{border:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,#1d1d21,#151518);transition:transform .25s,border-color .25s}
+.bento div:hover{transform:translateY(-4px);border-color:rgba(245,154,74,.55)}
+.bento svg{width:44px;height:44px;padding:10px;margin-bottom:18px;border-radius:12px;background:rgba(232,122,36,.14);color:var(--hi);display:block}
+.cta{position:relative;overflow:hidden;border-color:rgba(232,122,36,.4);background:radial-gradient(600px 280px at 50% 120%,rgba(232,122,36,.38),transparent 70%),#151518}
+footer{margin-top:40px}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    main section,.cta{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 22%}
+    @keyframes rise{from{opacity:0;transform:translateY(32px)}}
+  }
+}
+@media (max-width:860px){.hero{padding-top:36px}.bar{position:static}[id]{scroll-margin-top:16px}}
+@media (prefers-reduced-motion:reduce){.bento div{transition:none}.bento div:hover{transform:none}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to Content</a>
+<div class="bar">
 <header class="wrap">
   <a class="brand" href="./" translate="no"><img src="assets/icon.png" alt="" width="36" height="36">Polyview</a>
   <nav aria-label="Main">
@@ -109,12 +150,13 @@ footer a:hover{color:var(--text)}
     <a href="https://github.com/sanjaya3d/PolyView">GitHub</a>
   </nav>
 </header>
+</div>
 
 <main id="main" class="wrap">
   <div class="hero">
     <div>
       <a class="badge" href="#new">New in 1.1.0: Wireframe Colours</a>
-      <h1>See Every Edge of Your Model</h1>
+      <h1>See <em>Every Edge</em> of Your Model</h1>
       <p class="lead"><span translate="no">Polyview</span> is a 3D model viewer for Windows, built with Rust. Open a file, turn it around and check the mesh in the colour you like.</p>
       <div class="actions">
         <a class="btn primary" href="https://github.com/sanjaya3d/PolyView/releases/latest">Download for Windows</a>
@@ -161,19 +203,22 @@ footer a:hover{color:var(--text)}
       <button class="btn" type="button" data-view="wire" aria-pressed="true">Wireframe</button>
       <button class="btn" type="button" data-view="solid" aria-pressed="false">Solid</button>
     </div>
-    <img class="shot" id="shot" src="assets/wire.png" width="1280" height="800" loading="lazy" alt="Polyview showing a torus knot as a blue wireframe, with the Wire Color option in the side panel">
+    <div class="window">
+      <div class="chrome" aria-hidden="true"><i></i><i></i><i></i></div>
+      <img class="shot" id="shot" src="assets/wire.png" width="1280" height="800" loading="lazy" alt="Polyview showing a torus knot as a blue wireframe, with the Wire Color option in the side panel">
+    </div>
   </section>
 
   <section aria-labelledby="feat-h">
     <h2 id="feat-h">Built for Quick Checks</h2>
     <div class="bento">
-      <div class="wide"><h3>4 Viewing Modes</h3><p>Solid, wireframe, solid with wire and clay, so you can judge shape and topology separately.</p></div>
-      <div class="wide"><h3>Animation Playback</h3><p>Object and bone animation in GLB, glTF and FBX. Shape keys in GLB and glTF.</p></div>
-      <div><h3>Lighting</h3><p>3 studio setups with an exposure slider.</p></div>
-      <div><h3>Screenshots</h3><p>Transparent PNG at twice the viewport size.</p></div>
-      <div><h3>Thumbnails</h3><p>Optional model previews in File Explorer.</p></div>
-      <div class="wide"><h3>Export</h3><p>Save as GLB, OBJ or STL. Only GLB keeps colours, and textures are not exported.</p></div>
-      <div class="wide"><h3>Your Folder</h3><p>Choose where to install, and which extras to add.</p></div>
+      <div class="wide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><h3>4 Viewing Modes</h3><p>Solid, wireframe, solid with wire and clay, so you can judge shape and topology separately.</p></div>
+      <div class="wide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/></svg><h3>Animation Playback</h3><p>Object and bone animation in GLB, glTF and FBX. Shape keys in GLB and glTF.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg><h3>Lighting</h3><p>3 studio setups with an exposure slider.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><h3>Screenshots</h3><p>Transparent PNG at twice the viewport size.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><h3>Thumbnails</h3><p>Optional model previews in File Explorer.</p></div>
+      <div class="wide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg><h3>Export</h3><p>Save as GLB, OBJ or STL. Only GLB keeps colours, and textures are not exported.</p></div>
+      <div class="wide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2.5h10V19H3z"/></svg><h3>Your Folder</h3><p>Choose where to install, and which extras to add.</p></div>
     </div>
   </section>
 
@@ -265,17 +310,21 @@ function draw() {
     const a = x * cy + z * sy, b = z * cy - x * sy;
     const h = y * cx - b * sx, d = y * sx + b * cx;
     const k = size * 0.125 * (14 / (14 - d));
-    return [size / 2 + a * k, size / 2 - h * k];
+    return [size / 2 + a * k, size / 2 - h * k, d];
   });
   ctx.clearRect(0, 0, size, size);
   ctx.strokeStyle = colour;
   ctx.lineWidth = Math.max(1, size / 700);
-  ctx.beginPath();
+  // Three passes from far to near, so the knot reads as solid depth.
+  const paths = [new Path2D(), new Path2D(), new Path2D()];
   for (const [a, b] of edges) {
-    ctx.moveTo(...screen[a]);
-    ctx.lineTo(...screen[b]);
+    const depth = (screen[a][2] + screen[b][2]) / 2;
+    const path = paths[depth < -1 ? 0 : depth < 1 ? 1 : 2];
+    path.moveTo(screen[a][0], screen[a][1]);
+    path.lineTo(screen[b][0], screen[b][1]);
   }
-  ctx.stroke();
+  paths.forEach((path, i) => { ctx.globalAlpha = [0.25, 0.55, 1][i]; ctx.stroke(path); });
+  ctx.globalAlpha = 1;
 }
 function tick(now) {
   frame = 0;
